@@ -5,6 +5,10 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AlimentosController;
 use Illuminate\Support\Facades\Http;
 
+
+use Illuminate\Support\Facades\Config;
+
+
 use App\Models\Receita;
 use App\Models\Alimentos;
 
@@ -25,7 +29,7 @@ use App\Models\Alimentos;
 
 
 Route::get('/receita', function () {
-    $apikey = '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';
+    $apikey = config('services.huggingface.api_key');
 
     // pegar os  dados da tabela
     $frases = [];
